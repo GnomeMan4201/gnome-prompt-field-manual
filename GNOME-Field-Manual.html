@@ -6047,7 +6047,7 @@ ID     Name           Verdict   Crit.  Reason</div>
           '<section class="metrics-strip">' +
             '<div><div class="metric-label">Book Reader Dataset</div><div class="metric-val">' + (isFull ? state.pages.length + ' / 315 pages' : state.pages.length + ' preview items') + '</div><div class="metric-sub">' + (isFull ? 'Extracted from canonical index.html' : 'Run build_book_dataset.py locally for full 315 pages') + '</div></div>' +
             '<div><div class="metric-label">Editorial Adjudication</div><div class="metric-val">629 decisions</div><div class="metric-sub">447 exclusions, 91 boundaries, 91 ownership</div></div>' +
-            '<div><div class="metric-label">Verified Canonical Bodies</div><div class="metric-val">0 / 91</div><div class="metric-sub">Historical v9 PDF &amp; Field Journal kept separate</div></div>' +
+            '<div><div class="metric-label">Entry Bodies Independently Verified</div><div class="metric-val">0 / 91</div><div class="metric-sub">Release review in progress; the full text is readable now. Historical v9 PDF &amp; Field Journal kept separate</div></div>' +
           '</section>'
         );
       }
@@ -6073,7 +6073,7 @@ ID     Name           Verdict   Crit.  Reason</div>
           '<section>' +
             '<div class="notice-bar">' +
               (isFull
-                ? '<strong>Canonical Searchable Text Loaded:</strong> ' + state.pages.length + ' embedded page cards verified against <code>index.html</code>. <a href="https://gnomeman4201.github.io/gnome-prompt-field-manual/#full-manual-reader">Open the original workspace and historical v9 PDF</a>.'
+                ? '<strong>Full text, all ' + state.pages.length + ' pages.</strong> Searchable and bookmarkable; checked page-for-page against the canonical manuscript. <a href="https://gnomeman4201.github.io/gnome-prompt-field-manual/#full-manual-reader">Editorial workspace and historical v9 PDF</a>.'
                 : '<strong>Standalone Preview Subset (' + state.pages.length + ' Sample Items · 0/315 Full Pages Loaded):</strong> To load all 315 canonical pages without inventing text, run <code>python3 tools/build_book_dataset.py --input index.html</code> in the repo.') +
             '</div>' +
             '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;">' +
@@ -6216,6 +6216,12 @@ ID     Name           Verdict   Crit.  Reason</div>
       navLinks.forEach(function (n) { n.addEventListener('click', function () { navigate(n.getAttribute('data-view'), '#' + n.getAttribute('data-view'), true); }); });
 
       function restoreLocation() {
+        // Plain #page-N links (README, static page directory) can arrive after load
+        // as a hashchange; normalize them here so they open the book, not Overview.
+        var staticPage = /^#page-(\d+)$/.exec(location.hash);
+        if (staticPage && Number(staticPage[1]) >= 1 && Number(staticPage[1]) <= state.pages.length) {
+          history.replaceState(null, '', '#book/page-' + staticPage[1]);
+        }
         var match = /^#(book|home|reactor|workbench)(?:\/page-(\d+))?$/.exec(location.hash);
         state.view = match ? match[1] : 'home';
         state.pageIndex = match && match[2] ? Math.max(0, Math.min(state.pages.length - 1, Number(match[2]) - 1)) : 0;
@@ -6223,10 +6229,6 @@ ID     Name           Verdict   Crit.  Reason</div>
       }
       window.addEventListener('hashchange', restoreLocation);
       window.addEventListener('popstate', restoreLocation);
-      var staticPage = /^#page-(\d+)$/.exec(location.hash);
-      if (staticPage && Number(staticPage[1]) >= 1 && Number(staticPage[1]) <= state.pages.length) {
-        history.replaceState(null, '', '#book/page-' + staticPage[1]);
-      }
       restoreLocation();
       root.hidden = false;
       document.querySelector('.nav-bar').hidden = false;
