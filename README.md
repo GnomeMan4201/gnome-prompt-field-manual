@@ -6,7 +6,9 @@
   <img src="DC177E5E-70E7-4DED-A59D-469F51E607C0.png" alt="GNOME Prompt Field Manual graffiti banner" width="720" />
 </p>
 
-[Open the published workspace and embedded reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/)
+**[Read the GNOME Prompt Field Manual — 315-page reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/GNOME-Field-Manual.html#page-1)**
+
+Current status: **1.0.0-rc.1 (release candidate)**, not a final stable release.
 
 ## What this is
 
@@ -14,12 +16,12 @@ The GNOME Prompt Field Manual is a practical reference for people using AI insid
 
 It is not a collection of magic prompt phrases. The manual focuses on repeatable working structures: defining evidence boundaries, separating observation from inference, preserving provenance, testing competing explanations, controlling revisions, recording uncertainty, and making AI-assisted work easier to audit after the fact.
 
-The repository is also the production workspace for the manual. That means the public artifact preserves its editorial state, entry lineage, validation tooling, and unresolved release work instead of presenting a polished reader with its construction history hidden.
+The standalone reader is the public entry point. The repository also preserves the production workspace, editorial state, entry lineage, validation tooling, and unresolved release work for readers who want to inspect the evidence behind the manual.
 
 ## Start here
 
-- **Read on mobile:** [GNOME Field Manual — 315-page reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/GNOME-Field-Manual.html#page-1)
-- **Read/use the manual:** [published workspace and embedded reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/)
+- **Read the manual (desktop or mobile):** [standalone reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/GNOME-Field-Manual.html#page-1) or [table of contents](https://gnomeman4201.github.io/gnome-prompt-field-manual/GNOME-Field-Manual.html#page-3).
+- **Inspect the production workspace:** [PTSP editorial dashboard and embedded reader](https://gnomeman4201.github.io/gnome-prompt-field-manual/). This is the source-bound research and editing view, not the recommended first stop for readers.
 - **Inspect the identity and scope baseline:** [`docs/IDENTITY_AND_SCOPE.md`](docs/IDENTITY_AND_SCOPE.md)
 - **Inspect the measured release baseline:** [`docs/BASELINE_AUDIT_2026-08-06.md`](docs/BASELINE_AUDIT_2026-08-06.md)
 - **Inspect stable-release criteria:** [`docs/QUALITY_GATE.md`](docs/QUALITY_GATE.md)
